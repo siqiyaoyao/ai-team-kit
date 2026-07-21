@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Team Kit"
+  short_description: "Set up AI collaboration files, document routing, and workflow-memory guardrails."
+  default_prompt: "Use AI Team Kit to set this project up for Claude + Codex collaboration, including HANDOFF, AGENTS, agent workflow rules to prevent drift, and when to update README, docs, and related templates. Use English unless I specify another language."
