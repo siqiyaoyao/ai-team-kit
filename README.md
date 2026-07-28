@@ -2,7 +2,28 @@
 
 Durable project memory and handoffs for teams that use Claude Code and Codex on the same codebase.
 
-> **v0.1.0 release candidate:** the skill is validated and licensed under MIT. The public maintainer name is **Judy Z**. Keep the repository private until the owner explicitly approves public visibility.
+**Status:** v0.1.0 public release · **Maintainer:** Judy Z
+
+## A real before → after
+
+AI Team Kit was extracted from a real workflow where Claude Code and Codex share the same project.
+
+**Before:** project rules, current-task state, and corrected workflows were scattered across chat history or held by one agent. A new session could repeat solved work, miss a decision, or overwrite handwritten instructions.
+
+**After:** the project keeps four small, versionable layers:
+
+- `AGENTS.md` — shared source of truth, merged with existing human-written rules;
+- `CLAUDE.md` — a thin Claude-specific entry point;
+- `HANDOFF.md` — current task, changes, tests, blockers, and next step;
+- `docs/agent_workflow_rules.md` — durable procedures worth carrying across sessions.
+
+The skill inspects the repository first and merges into existing files instead of replacing them. After cloning this repository, verify the public package with:
+
+```bash
+python scripts/validate_release.py
+```
+
+The dependency-free validator checks the version, license, required skill files, metadata, package boundaries, and common private-path or secret patterns.
 
 ## Why this exists
 
@@ -113,7 +134,7 @@ python scripts/validate_release.py
 
 The same command runs automatically on GitHub for every push and pull request.
 
-The current release candidate has:
+The v0.1.0 release has:
 
 - passed the skill structure validator;
 - been smoke-tested in a temporary empty project;
