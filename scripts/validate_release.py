@@ -29,6 +29,7 @@ REQUIRED_SKILL_FILES = (
     "assets/HANDOFF.en.template.md",
     "assets/HANDOFF.zh.template.md",
     "references/workflow.md",
+    "scripts/review_skill.py",
 )
 
 BANNED_SKILL_NAMES = {
@@ -40,8 +41,10 @@ BANNED_SKILL_NAMES = {
 }
 
 SENSITIVE_PATTERNS = {
-    "Windows user path": re.compile(r"C:\\Users(?:\\|/)", re.IGNORECASE),
-    "local project drive": re.compile(r"D:\\", re.IGNORECASE),
+    "local absolute path": re.compile(
+        r"(?:[A-Za-z]:[\\/]Users[\\/]|(?<![a-z])D:[\\/]|/(?:home|Users)/[^/\s]+/)",
+        re.IGNORECASE,
+    ),
     "AWS access key": re.compile(r"AKIA[0-9A-Z]{16}"),
     "GitHub token": re.compile(r"ghp_[A-Za-z0-9]{20,}"),
     "OpenAI-style key": re.compile(r"sk-[A-Za-z0-9]{20,}"),
@@ -122,7 +125,7 @@ def main() -> int:
         scan_files.extend(
             path
             for path in SKILL.rglob("*")
-            if path.is_file() and path.suffix.lower() in {".md", ".yaml", ".yml"}
+            if path.is_file() and path.suffix.lower() in {".md", ".yaml", ".yml", ".py"}
         )
     for path in scan_files:
         if not path.is_file():

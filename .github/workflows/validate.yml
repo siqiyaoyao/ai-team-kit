@@ -20,3 +20,5 @@ jobs:
           python-version: "3.13"
       - name: Validate release contents
         run: python scripts/validate_release.py
+      - name: Test external skill review
+        run: python -I -B -m unittest discover -s tests -v
